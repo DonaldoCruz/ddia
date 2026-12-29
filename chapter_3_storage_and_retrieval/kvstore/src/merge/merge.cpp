@@ -46,14 +46,19 @@ vector<Data> merge(vector<Data> list1, vector<Data> list2) {
             // l1 value comes before l2 value
             if(obj.name.compare(obj2.name) < 0) {
                 result.push_back(obj);
-                break;
             
             // l1 and l2 values are equal or l2 value comes before l1 value
             } else if (obj.name.compare(obj2.name) == 0 || obj.name.compare(obj2.name) > 0) {
+            //} else {
                 result.push_back(obj2);
             }
         }
     }
+
+    // TODO: check whether the last element in l2 is in the resulting vector, if it is not, then add it.
+    if() {
+    }
+    result.push_back();
 
     return result;
 }
@@ -62,15 +67,15 @@ int main() {
     Data e1{"John", "Manager"};
     Data e2{"Chuck", "Seller"};
     Data e3{"Basil", "Clerk"};
-    vector<Data> l1 ={e1, e2, e3};
+    vector<Data> l1 ={e3, e2, e1};
 
     Data e4{"Martin", "Promoter"};
     Data e5{"Elisiah", "HR"};
     Data e6{"Don", "CEO"};
     vector<Data> l2;
-    l2.push_back(e4);
-    l2.push_back(e5);
     l2.push_back(e6);
+    l2.push_back(e5);
+    l2.push_back(e4);
 
 
 
