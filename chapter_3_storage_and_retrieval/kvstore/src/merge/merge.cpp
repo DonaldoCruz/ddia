@@ -44,11 +44,11 @@ vector<Data> merge(vector<Data> list1, vector<Data> list2) {
             }
 
             // l1 value comes before l2 value
-            if(obj.name.compare(obj2.name) < 0) {
+            if( !obj.is_tombstone && obj.name.compare(obj2.name) < 0 ) {
                 result.push_back(obj);
             
             // l1 and l2 values are equal or l2 value comes before l1 value
-            } else if (obj.name.compare(obj2.name) == 0 || obj.name.compare(obj2.name) > 0) {
+            } else if ( !obj2.is_tombstone && ( obj.name.compare(obj2.name) == 0 || obj.name.compare(obj2.name) > 0 ) ) {
             //} else {
                 result.push_back(obj2);
             }
@@ -56,17 +56,24 @@ vector<Data> merge(vector<Data> list1, vector<Data> list2) {
     }
 
     // TODO: check whether the last element in l2 is in the resulting vector, if it is not, then add it.
-    if() {
+    const Data& l1_last_element = *(list1.end() - 1);
+    const Data& l2_last_element = *(list2.end() - 1);
+    if(find(result.begin(), result.end(), l1_last_element) == result.end() && !l1_last_element.is_tombstone) { // Not found.
+        result.push_back(l1_last_element);
+        cout << "Last element (list1) added: " << l1_last_element.name << endl;
     }
-    result.push_back();
+    if(find(result.begin(), result.end(), l2_last_element) == result.end() && !l2_last_element.is_tombstone) { // Not found.
+        result.push_back(l2_last_element);
+        cout << "Last element (list2) added: " << l2_last_element.name << endl;
+    }
 
     return result;
 }
 
 int main() {
     Data e1{"John", "Manager"};
-    Data e2{"Chuck", "Seller"};
-    Data e3{"Basil", "Clerk"};
+    Data e2{"Chuck", "Seller", false};
+    Data e3{"Basil", "Clerk", true};
     vector<Data> l1 ={e3, e2, e1};
 
     Data e4{"Martin", "Promoter"};
